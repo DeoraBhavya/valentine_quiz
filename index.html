@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Quiz ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top,#3b0a45,#140b1c 60%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  color:#fff;
+}
+
+.wrapper{
+  display:flex;
+  gap:30px;
+  align-items:flex-start;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:floatUp 8s linear infinite;
+  opacity:0.2;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-110vh);}
+}
+
+/* Score Panel */
+.score-panel{
+  width:200px;
+  padding:30px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(20px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  text-align:center;
+  opacity:0;
+  transform:translateX(-20px);
+  transition:0.5s ease;
+}
+
+.score-panel.show{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.score-title{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.score-value{
+  font-size:40px;
+  font-weight:600;
+  color:#ff7aa2;
+}
+
+/* Card */
+.card{
+  width:520px;
+  padding:50px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(25px);
+  box-shadow:0 30px 60px rgba(0,0,0,0.6);
+}
+
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:40px;
+  text-align:center;
+}
+
+.subtitle{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  opacity:0.9;
+  margin-bottom:30px;
+}
+
+.progress-container{
+  height:6px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,#ff5c8a,#ff2e63);
+  width:0%;
+  transition:width 0.4s ease;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  letter-spacing:2px;
+  color:#ff7aa2;
+  margin-bottom:10px;
+}
+
+.question{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  margin:25px 0;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  padding:15px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.08);
+  margin-bottom:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.option:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(255,46,99,0.3);
+}
+
+.badge{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#ff5c8a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-right:15px;
+  font-weight:bold;
+}
+
+.correct{
+  background:#1f4d2b !important;
+  box-shadow:0 0 15px #00ff88;
+}
+
+.wrong{
+  background:#5a1e2c !important;
+  animation:shake 0.3s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+
+.feedback{
+  margin-top:15px;
+  font-family:'Playfair Display',serif;
+}
+
+.next-btn{
+  margin-top:20px;
+  padding:12px;
+  width:100%;
+  border:none;
+  border-radius:25px;
+  background:#ff9ec4;
+  color:#4a0033;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.next-btn:hover{
+  background:#ff7aa2;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="score-panel" id="scorePanel">
+  <div class="score-title">Score ❤️</div>
+  <div class="score-value" id="scoreDisplay">0</div>
+</div>
+
+<div class="card" id="quiz">
+  <div class="title">Our Love Quiz 💕</div>
+  <div class="subtitle">
+  Every question holds a memory.  
+  Every answer holds a feeling.
+  </div>
+  <button class="next-btn" onclick="startQuiz()">Start ❤️</button>
+</div>
+
+</div>
+
+<script>
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.innerHTML="❤";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},700);
+
+const questions = [
+{
+text:"Where I want us to go out for our very first date?",
+options:["Movie night at our place","Candle light dinner with two of us only","Long drive on a windy day","Night park date with two of us only"],
+correct:3,
+correctMsg:"Yepp, aapko mere sath esi hi kisi pace par jana tha so... 😌",
+wrongMsg:"Nope! But that would have been fun too! 😏"
+},
+{
+text:"What is my favorite thing about you?",
+options:["Your Smile","Your Lips","Your Eyes","Your Nose"],
+correct:2,
+correctMsg:"Correct! Teri aankhon ki iswa is duniya me aur rakha hi kya hai. 🥺",
+wrongMsg:"I mean, I love that too, but the answer is EVERYTHING! 🤍"
+},
+{
+text:"True or False: I felt something for you from the moment I saw you.",
+options:["True","False"],
+correct:0,
+correctMsg:"Kuch to tha wo boht special. 💫",
+wrongMsg:"Haha babie, kuch to hua tha jo bhi tha wo. 😌"
+},
+{
+text:"Which nickname I love most calling you?",
+options:["Mera Babie","My Princess","My Cutiee","Mera Bacha"],
+correct:3,
+correctMsg:"You are best when you stick around me like my bachaa. 🥺",
+wrongMsg:"Ummm, fair enough but you are my bachaa forever. 🫶"
+},
+{
+text:"If we could travel anywhere right now, where would I want to take you?",
+options:["Bali","Vrindavan","Banaras","Ujjain"],
+correct:1,
+correctMsg:"Meri Radhe 💕",
+wrongMsg:"Good guess, but ab shayad pata chal gya ho correct answer 😏"
+},
+{
+text:"What is the one food I could eat forever?",
+options:["Brownie","Dal Chawal","You","Gulabjamun"],
+correct:2,
+correctMsg:"What else i need 😌",
+wrongMsg:"Yum, but not even close 😏"
+},
+{
+text:"Why do I love you so so much?",
+options:["Coz of your eyes and smile","Coz of your nature and voice","Coz of your heart and soul","Coz of your beauty and curves"],
+correct:2,
+correctMsg:"Baki sab secondary i crave for soul and heart like yours. 🤍",
+wrongMsg:"Nope babu socho aur. 😌"
+},
+{
+text:"True or False: I adore other girls too, sometimes.",
+options:["True","False"],
+correct:1,
+correctMsg:"Obvious answer! No contest. 😌",
+wrongMsg:"Bete tujhe shak hi reh merepe 😏"
+},
+{
+text:"What was the color of the shirt I wore when we first met?",
+options:["Blue","Black","Green","Brown"],
+correct:2,
+correctMsg:"Aaha yaad apko, photo dekh kr to nhi bataya 😌",
+wrongMsg:"Ja chali ja kalesh ke liye tyar reh ab 😏"
+},
+{
+text:"One song tag for our love and connection.",
+options:["Teri Meri Prem Kahani","Banjara","Dhadak","Kaise hua"],
+correct:0,
+correctMsg:"Mushkil thi par ab 😌",
+wrongMsg:"Umm, nopee socho aur nhi to bta duga me. 😏"
+}
+];
+
+let index=0;
+let score=0;
+let locked=false;
+
+function startQuiz(){
+  index=0;
+  score=0;
+  document.getElementById("scoreDisplay").innerText=score;
+  document.getElementById("scorePanel").classList.add("show");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  locked=false;
+  const q=questions[index];
+  const quiz=document.getElementById("quiz");
+
+  quiz.innerHTML=`
+  <div class="progress-container">
+    <div class="progress-bar" style="width:${(index/questions.length)*100}%"></div>
+  </div>
+  <div class="top">
+    <div>QUESTION ${index+1}</div>
+    <div>${questions.length} TOTAL</div>
+  </div>
+  <div class="question">${q.text}</div>
+  ${q.options.map((opt,i)=>`
+    <div class="option" onclick="selectAnswer(${i},this)">
+      <div class="badge">${String.fromCharCode(65+i)}</div>
+      ${opt}
+    </div>
+  `).join("")}
+  <div class="feedback" id="feedback"></div>
+  `;
+}
+
+function selectAnswer(i,element){
+  if(locked) return;
+  locked=true;
+
+  const q=questions[index];
+  const feedback=document.getElementById("feedback");
+
+  document.querySelectorAll(".option").forEach(o=>o.style.pointerEvents="none");
+
+  if(i===q.correct){
+    score++;
+    document.getElementById("scoreDisplay").innerText=score;
+    element.classList.add("correct");
+    feedback.innerHTML=q.correctMsg;
+  }else{
+    element.classList.add("wrong");
+    feedback.innerHTML=q.wrongMsg;
+  }
+
+  feedback.innerHTML+="<button class='next-btn' onclick='nextQuestion()'>Next ❤️</button>";
+}
+
+function nextQuestion(){
+  index++;
+  if(index<questions.length){
+    renderQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById("quiz").innerHTML=`
+  <div class="title">Our Story ❤️</div>
+  <div class="subtitle">
+  Maybe it was destiny.  
+  Maybe it was timing.  
+  Maybe it was just meant to be.  
+  <br><br>
+  But whatever it was…  
+  I’m grateful it brought you to me.
+  </div>
+  <div style="text-align:center;margin-top:20px;font-size:20px;">
+  ❤️ ${score} / ${questions.length}
+  </div>
+  `;
+}
+</script>
+
+</body>
+</html>
